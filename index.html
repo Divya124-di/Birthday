@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 25px;
+            background: #ff6f91;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff3e6c;
+        }
+
+        /* Slideshow container */
+        .slideshow-container {
+            width: 90%;
+            max-width: 350px;
+            height: 350px;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* makes all photos look uniform */
+            display: none;
+        }
+
+        video {
+            width: 90%;
+            max-width: 350px;
+            margin-top: 15px;
+            display: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 500px) {
+            .slideshow-container {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <div id="page1" class="page active">
+        <h1>Happy Birthday My Love 🎂❤️</h1>
+        <button onclick="goToPage('page2')">Surprise 💌</button>
+        <button onclick="goToPage('page3')">Memories 📸</button>
+        <button onclick="goToPage('page4')">Special 💖</button>
+        <button onclick="goToPage('page5')">Thanks 🙏</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+        <h1>Surprise 💌</h1>
+        <p>Happy Birthday my love 💖 You make my world beautiful!</p>
+        <video id="video" controls>
+            <source src="vdo.mp4" type="video/mp4">
+        </video>
+        <br>
+        <button onclick="playSurprise()">Play ▶</button>
+        <button onclick="goToPage('page1')">Back ⬅</button>
+    </div>
+
+    <!-- PAGE 3 (SLIDESHOW) -->
+    <div id="page3" class="page">
+        <h1>Memories 📸</h1>
+
+        <div class="slideshow-container">
+            <img id="slide" src="photo1.jpeg">
+        </div>
+
+        <button onclick="startSlideshow()">Start Slideshow ▶</button>
+        <button onclick="goToPage('page1')">Back ⬅</button>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4" class="page">
+        <h1>Special Message 💖</h1>
+        <p>You are my happiness, my peace, my everything ❤️</p>
+        <button onclick="goToPage('page1')">Back ⬅</button>
+    </div>
+
+    <!-- PAGE 5 -->
+    <div id="page5" class="page">
+        <h1>Thank You ❤️</h1>
+        <p>Thank you for being in my life 🙏 I love you forever ❤️</p>
+        <button onclick="goToPage('page1')">Back ⬅</button>
+    </div>
+
+    <audio id="music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function goToPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function playSurprise() {
+            document.getElementById("video").style.display = "block";
+            document.getElementById("music").play();
+        }
+
+        const photos = [
+            "photo/photo1.jpeg", "photo/photo2.jpeg", "photo/photo3.jpeg",
+            "photo/photo4.jpeg", "photo/photo5.jpeg", "photo/photo7.jpeg", "photo/photo8.jpeg",
+            "photo/photo9.jpeg", "photo/photo10.jpeg", "photo/photo11.jpeg", "photo/photo12.jpeg",
+            "photo/photo13.jpeg", "photo/photo14.jpeg", "photo/photo15.jpeg"
+        ];
+
+        let index = 0;
+        let slideshowInterval;
+
+        function startSlideshow() {
+            const slide = document.getElementById("slide");
+            slide.style.display = "block";
+
+            clearInterval(slideshowInterval);
+            slideshowInterval = setInterval(() => {
+                slide.src = photos[index];
+                index = (index + 1) % photos.length;
+            }, 1500);
+        }
+    </script>
+
+</body>
+
+</html>
